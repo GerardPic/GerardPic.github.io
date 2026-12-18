@@ -188,6 +188,11 @@ section{position:relative;padding:150px 0}
 .smile{position:relative;aspect-ratio:1.4/1;border-radius:32px;background:radial-gradient(circle at 50% 35%,#ffffff,#e4f2fa 70%);display:grid;place-items:center;overflow:hidden;box-shadow:0 60px 100px -40px rgba(5,30,60,.7)}
 .smile svg{width:84%;position:relative}
 .smile small{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.smile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .2s}
+.smile small{z-index:2;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.smile .sparkle{z-index:2}
+.doc .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.doc:hover .av img{transform:scale(1.06)}
 .sparkle{position:absolute;width:22px;height:22px;opacity:0;transition:opacity .5s}
 .sparkle.on{opacity:1;animation:twinkle 1.8s ease-in-out infinite}
 @keyframes twinkle{50%{transform:scale(.4) rotate(45deg);opacity:.3}}
@@ -460,17 +465,10 @@ footer{padding:120px 0 40px;background:linear-gradient(180deg,var(--bk),#e3f1f7)
       </div>
     </div>
     <div class="smile rv">
-      <svg viewBox="0 0 400 200" aria-hidden="true">
-        <defs><linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c26a6f"/><stop offset="1" stop-color="#8e3e45"/></linearGradient></defs>
-        <path d="M20 70c60 90 300 90 360 0-60 30-300 30-360 0z" fill="#5c2430"/>
-        <g id="teeth" fill="#e9d6a8"><rect x="68" y="78" width="40" height="44" rx="14"/><rect x="110" y="80" width="44" height="52" rx="16"/><rect x="156" y="82" width="42" height="56" rx="16"/><rect x="200" y="82" width="42" height="56" rx="16"/><rect x="244" y="80" width="44" height="52" rx="16"/><rect x="290" y="78" width="40" height="44" rx="14"/></g>
-        <g fill="rgba(255,255,255,.55)"><rect x="166" y="88" width="8" height="22" rx="4"/><rect x="210" y="88" width="8" height="22" rx="4"/></g>
-        <path d="M20 70c60 30 300 30 360 0" fill="none" stroke="url(#lip)" stroke-width="12" stroke-linecap="round"/>
-        <path d="M28 76c70 100 274 100 344 0" fill="none" stroke="url(#lip)" stroke-width="12" stroke-linecap="round"/>
-      </svg>
+      <img id="smimg" src="img/sonrisa.webp" alt="Sonrisa con dientes blancos" width="1200" height="857" loading="lazy">
       <svg class="sparkle" id="sp1" style="left:30%;top:30%" viewBox="0 0 24 24"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" fill="#22b8c8"/></svg>
       <svg class="sparkle" id="sp2" style="right:26%;top:40%;width:14px;height:14px" viewBox="0 0 24 24"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" fill="#1a7fd6"/></svg>
-      <small>Ilustración orientativa</small>
+      <small>Simulación orientativa</small>
     </div>
   </div>
 </section>
@@ -491,9 +489,9 @@ footer{padding:120px 0 40px;background:linear-gradient(180deg,var(--bk),#e3f1f7)
   <div class="wrap">
     <div class="sh"><span class="eyebrow rv">Equipo</span><h2 class="rv">Manos expertas, <em class="gt">trato cercano</em></h2><p class="rv">Especialistas que te explican cada paso.</p></div>
     <div class="team">
-      <div class="doc rv"><div class="av" style="--bgc:radial-gradient(circle at 30% 20%,#5fd6c4,#1a8fb0 70%)"><span class="mono">L</span><div class="cap"><span>Directora médica</span><h3>Dra. Lucía Restrepo</h3></div></div><p>Implantología y cirugía guiada por ordenador.</p></div>
-      <div class="doc rv"><div class="av" style="--bgc:radial-gradient(circle at 30% 20%,#6fb6ff,#1a5fb4 70%)"><span class="mono">J</span><div class="cap"><span>Ortodoncia</span><h3>Dr. Javier Rojas</h3></div></div><p>Ortodoncia invisible con planificación en 3D.</p></div>
-      <div class="doc rv"><div class="av" style="--bgc:radial-gradient(circle at 30% 20%,#9db8ff,#3f55c4 70%)"><span class="mono">A</span><div class="cap"><span>Estética dental</span><h3>Dra. Ana Salazar</h3></div></div><p>Carillas, blanqueamiento y diseño de sonrisa.</p></div>
+      <div class="doc rv"><div class="av" style="--bgc:radial-gradient(circle at 30% 20%,#5fd6c4,#1a8fb0 70%)"><img src="img/dra-restrepo.webp" alt="Dra. Lucía Restrepo" width="600" height="800" loading="lazy"><div class="cap"><span>Directora médica</span><h3>Dra. Lucía Restrepo</h3></div></div><p>Implantología y cirugía guiada por ordenador.</p></div>
+      <div class="doc rv"><div class="av" style="--bgc:radial-gradient(circle at 30% 20%,#6fb6ff,#1a5fb4 70%)"><img src="img/dr-rojas.webp" alt="Dr. Javier Rojas" width="600" height="800" loading="lazy"><div class="cap"><span>Ortodoncia</span><h3>Dr. Javier Rojas</h3></div></div><p>Ortodoncia invisible con planificación en 3D.</p></div>
+      <div class="doc rv"><div class="av" style="--bgc:radial-gradient(circle at 30% 20%,#9db8ff,#3f55c4 70%)"><img src="img/dra-salazar.webp" alt="Dra. Ana Salazar" width="600" height="800" loading="lazy"><div class="cap"><span>Estética dental</span><h3>Dra. Ana Salazar</h3></div></div><p>Carillas, blanqueamiento y diseño de sonrisa.</p></div>
     </div>
   </div>
 </section>
@@ -598,7 +596,7 @@ footer{padding:120px 0 40px;background:linear-gradient(180deg,var(--bk),#e3f1f7)
   <div class="wrap">
     <div class="fcta"><h2 class="rv">¿Empezamos tu <em class="gt">nueva sonrisa</em>?</h2><a class="btn p mg rv" href="#cita">Reservar cita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="big" aria-hidden="true">NÁCAR</div>
-    <div class="fb"><span>© Nácar Estudio Dental · Sitio de muestra</span><span>Diseño y desarrollo: <a href="https://gerardpic.dev/nacar/">Gerardo Pico · gerardpic.dev</a></span></div>
+    <div class="fb"><span>© Nácar Estudio Dental · Sitio de muestra · Fotos: Unsplash</span><span>Diseño y desarrollo: <a href="https://gerardpic.dev/nacar/">Gerardo Pico · gerardpic.dev</a></span></div>
   </div>
 </footer>
 
@@ -642,9 +640,8 @@ if(fine){
   addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;pe.style.transform=`translate(${x*30}px,${y*30}px)`;hv.querySelectorAll('.glass').forEach((g,i)=>g.style.translate=`${x*(14+i*10)}px ${y*(14+i*10)}px`)},{passive:true});
 }
 // whitening simulator
-const sh=$('#shade'),so=$('#shout'),teeth=$('#teeth');
-const A=[233,214,168],B=[252,250,245];
-const sim=()=>{const p=sh.value/100;const c=A.map((a,i)=>Math.round(a+(B[i]-a)*p));teeth.setAttribute('fill',`rgb(${c})`);
+const sh=$('#shade'),so=$('#shout'),smimg=$('#smimg');
+const sim=()=>{const p=sh.value/100;const q=1-p;smimg.style.filter=`sepia(${(q*.55).toFixed(2)}) saturate(${(1+q*.35).toFixed(2)}) brightness(${(1-q*.06+p*.04).toFixed(2)})`;
   const tones=['A3','A2','A1','B2','B1'];so.innerHTML=tones[Math.min(4,Math.round(p*4))]+`<small>${p<.5?'antes':'después'}</small>`;
   $('#sp1').classList.toggle('on',p>.6);$('#sp2').classList.toggle('on',p>.85)};
 sh.oninput=sim;sim();
