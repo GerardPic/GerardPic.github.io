@@ -1417,3 +1417,47 @@ body.bv ::selection { background: #e0b86a; color: #080c12; }
 .bv .bv-card .chip.c3 { top: auto; bottom: 18%; left: -10%; }
 @media (max-width: 760px) { .bv-origin { grid-template-columns: 1fr; } .bv .bv-card .chip.c3 { left: 0; bottom: 10%; } }
 .bv #coleccion { overflow-x: clip; }
+
+/* ===================== Nácar · clínica dental ficticia (blanco, azul clínico y aguamarina) ===================== */
+body.nc {
+  color-scheme: light;
+  --bg: #f5fafc; --bg2: #e9f4f8; --card: rgba(255, 255, 255, 0.9); --card2: #ffffff;
+  --line: rgba(11, 37, 64, 0.1); --fg: #0b2540; --mut: #58718a; --dim: #8ea3b6;
+  --a1: #1a7fd6; --a2: #22b8c8; --a3: #0f4c81; --a4: #0b2540;
+  --grad: linear-gradient(120deg, #1a7fd6, #22b8c8);
+  --shadow: 0 30px 60px -30px rgba(15, 76, 129, 0.35);
+  background: radial-gradient(70% 45% at 90% 0%, rgba(34, 184, 200, 0.16), transparent 60%), var(--bg);
+  font-family: 'DM Sans', var(--body);
+}
+body.nc .top.solid { background: rgba(245, 250, 252, 0.86); }
+body.nc ::selection { background: #22b8c8; color: #fff; }
+.nc h1, .nc h2, .nc h3, .nc h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
+.nc .kicker { color: #1a7fd6; font: 700 12.5px 'DM Sans', sans-serif; letter-spacing: 0.22em; }
+.nc .kicker::before { content: ""; width: 22px; height: 2px; background: linear-gradient(90deg, #1a7fd6, #22b8c8); }
+.nc .btn.main { background: linear-gradient(120deg, #1a7fd6, #22b8c8); color: #fff; box-shadow: 0 14px 30px -14px rgba(26, 127, 214, 0.7); }
+.nc .btn { border-color: rgba(11, 37, 64, 0.18); color: #0b2540; }
+.nc .stat b { font-family: 'Fraunces', Georgia, serif; }
+.nc .feats .glowcard, .nc .stat, .nc .ps-facts { background: #fff; border: 1px solid rgba(11, 37, 64, 0.08); box-shadow: 0 18px 40px -32px rgba(15, 76, 129, 0.5); }
+.nc .feats h4 { font-size: 20px; }
+.nc .feats .ic { background: linear-gradient(135deg, #1a7fd6, #22b8c8); color: #fff; }
+.nc .tag { background: #fff; border-color: rgba(11, 37, 64, 0.14); color: #58718a; }
+.nc section + section { background-image: linear-gradient(90deg, transparent, rgba(34, 184, 200, 0.5), transparent); background-size: 70% 1px; background-repeat: no-repeat; background-position: 50% 0; }
+.nc .ps-facts dt { color: #8ea3b6; }
+.nc .ps-facts a { color: #1a7fd6; }
+.nc .hero { background: radial-gradient(90% 70% at 15% 10%, #ffffff 0%, #f5fafc 55%, #e6f3f9 100%); }
+.nc .notice { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px dashed rgba(26, 127, 214, 0.35); color: #58718a; font-size: 14px; }
+/* logo animado: el contorno del diente se dibuja y luego brilla */
+.nc-logo { display: inline-flex; align-items: center; gap: 14px; }
+.nc-logo svg { width: 1.15em; height: 1.15em; flex: none; }
+.nc-logo b { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; }
+.nc-logo .o { stroke-dasharray: 260; stroke-dashoffset: 260; animation: ncDraw 1.8s cubic-bezier(.6,.1,.2,1) .3s forwards; }
+.nc-logo .dot { opacity: 0; animation: ncFade .6s ease 1.7s forwards; }
+.nc-logo .sh { animation: ncShine 4.5s ease-in-out 2.2s infinite; }
+@keyframes ncDraw { to { stroke-dashoffset: 0; } }
+@keyframes ncFade { to { opacity: 1; } }
+@keyframes ncShine { 0%, 70% { transform: translateX(-40px); } 100% { transform: translateX(70px); } }
+@media (prefers-reduced-motion: reduce) { .nc-logo .o { stroke-dashoffset: 0; animation: none; } .nc-logo .dot { opacity: 1; animation: none; } .nc-logo .sh { animation: none; } }
+.tag.nctag { background: linear-gradient(120deg, #d6eefc, #d2f6ee); color: #0f4c81; border-color: transparent; }
+.proj-nc { --pc: #1a7fd6; --pc-bg: rgba(34, 184, 200, 0.12); --pc-line: rgba(26, 127, 214, 0.35); }
+.proj-nc h3.nch3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(34px, 4vw, 46px); color: #0f4c81; }
+.nc .smd-tagline { color: #1a7fd6; }
