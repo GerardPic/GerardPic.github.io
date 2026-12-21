@@ -1483,8 +1483,8 @@ body.nc ::selection { background: #22b8c8; color: #fff; }
 .pcard { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform 0.3s, border-color 0.3s; }
 .pcard:hover { transform: translateY(-5px); border-color: var(--a2); }
 .pcard-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--grad); }
-.pcard-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s; }
-.pcard-img.port img { width: auto; height: 118%; margin: 7% auto 0; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+.pcard-img picture { display: contents; }
+.pcard-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
 .pcard:hover .pcard-img img { transform: scale(1.04); }
 .pcard-txt { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 18px; }
 .pcard-type { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a2); }
@@ -1493,14 +1493,11 @@ body.nc ::selection { background: #22b8c8; color: #fff; }
 .pcard-go { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--card2); border: 1px solid var(--line); opacity: 0; transform: translateX(-6px); transition: 0.3s; }
 .pcard-go svg { width: 15px; height: 15px; }
 .pcard:hover .pcard-go { opacity: 1; transform: none; }
-.pcard:first-child { grid-column: span 2; flex-direction: row; }
-.pcard:first-child .pcard-img { aspect-ratio: auto; flex: 0 0 42%; }
-.pcard:first-child .pcard-img.port img { height: 88%; margin: 6% auto 0; }
-.pcard:first-child .pcard-txt { justify-content: center; padding: 22px 26px; }
-.pcard:first-child .pcard-txt b { font-size: 28px; }
-.pcard:first-child .pcard-txt > span:last-of-type { font-size: 15.5px; }
+.pcard:first-child { grid-column: span 2; }
+.pcard:first-child .pcard-img { aspect-ratio: 32 / 10; }
+.pcard:first-child .pcard-txt b { font-size: 24px; }
 @media (max-width: 1000px) { .pglance { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .pglance { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 22px -16px 34px; padding: 4px 16px 14px; scrollbar-width: none; } .pglance::-webkit-scrollbar { display: none; } .pcard, .pcard:first-child { flex: 0 0 78%; flex-direction: column; scroll-snap-align: center; } .pcard:first-child .pcard-img { aspect-ratio: 16 / 10; flex: none; } .pcard:first-child .pcard-img.port img, .pcard-img.port img { height: 118%; margin-top: 7%; } .pcard:first-child .pcard-txt { padding: 14px 16px 18px; } .pcard:first-child .pcard-txt b { font-size: 19px; } .pcard:first-child .pcard-txt > span:last-of-type { font-size: 14px; } }
+@media (max-width: 560px) { .pglance { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 22px -16px 34px; padding: 4px 16px 14px; scrollbar-width: none; } .pglance::-webkit-scrollbar { display: none; } .pcard, .pcard:first-child { flex: 0 0 82%; scroll-snap-align: center; } .pcard:first-child .pcard-img { aspect-ratio: 16 / 10; } .pcard:first-child .pcard-txt b { font-size: 19px; } }
 
 /* Portada: lo esencial de un vistazo */
 .hero-sub { max-width: 520px; margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: var(--mut); }
@@ -1517,3 +1514,6 @@ body.nc ::selection { background: #22b8c8; color: #fff; }
 .svc p { flex: 1; margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut); }
 @media (max-width: 1000px) { .svcs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .svcs { grid-template-columns: 1fr; } .hero-facts { grid-template-columns: repeat(2, auto); gap: 14px 22px; margin-top: 24px; } .hero-sub { font-size: 15.5px; } }
+
+/* Portada: Cowboy Runner y Bóveda con el teléfono del mismo alto que Postal Sounds */
+.proj-cr .hero-card .phone.tall, .proj-bv .hero-card .phone.tall { width: min(236px, 56vw); }
